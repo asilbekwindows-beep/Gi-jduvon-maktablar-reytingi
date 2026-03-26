@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>69-chi Maktab Reyting Tizimi</title>
+<meta name="theme-color" content="#0f0c29">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --gold:#FFD700;--gold2:#FFA500;--silver:#C0C0C0;--bronze:#CD7F32;
+  --bg:#0f0c29;--bg2:#302b63;--bg3:#24243e;
+  --card:rgba(255,255,255,0.07);--card-border:rgba(255,255,255,0.13);
+  --text:#f0eaff;--accent:#a78bfa;--accent2:#60d3f8;
+  --green:#4ade80;--pink:#f472b6;--radius:18px;
+}
+body.light-mode {
+  --bg:#eef2ff;--bg2:#dde3ff;--bg3:#e8ecff;
+  --card:rgba(0,0,0,0.05);--card-border:rgba(0,0,0,0.12);
+  --text:#1a1040;--accent:#7c3aed;--accent2:#0891b2;
+  --green:#16a34a;--pink:#db2777;
+}
+body.light-mode::before { opacity: 0.05 !important; }
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,var(--bg) 0%,var(--bg2) 50%,var(--bg3) 100%);min-height:100vh;color:var(--text);overflow-x:hidden;transition:background 0.4s,color 0.3s;}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,0.3) 0%,transparent 100%),radial-gradient(1px 1px at 70% 20%,rgba(255,255,255,0.2) 0%,transparent 100%),radial-gradient(1px 1px at 50% 70%,rgba(255,255,255,0.25) 0%,transparent 100%),radial-gradient(2px 2px at 85% 60%,rgba(167,139,250,0.4) 0%,transparent 100%),radial-gradient(1px 1px at 10% 80%,rgba(96,211,248,0.3) 0%,transparent 100%);pointer-events:none;z-index:0;}
+.wrapper{position:relative;z-index:1;}
+
+/* INTRO */
+#introScreen{position:fixed;inset:0;background:linear-gradient(135deg,#0a0818,#1a1040,#0d1a40);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;}
+.emoji-cloud{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:6px;}
+.emoji-cloud span{font-size:38px;animation:floatEmoji 2.5s ease-in-out infinite;}
+.emoji-cloud span:nth-child(1){animation-delay:0s;}
+.emoji-cloud span:nth-child(2){animation-delay:0.2s;}
+.emoji-cloud span:nth-child(3){animation-delay:0.4s;}
+.emoji-cloud span:nth-child(4){animation-delay:0.6s;}
+.emoji-cloud span:nth-child(5){animation-delay:0.8s;}
+.emoji-cloud span:nth-child(6){animation-delay:1.0s;}
+.emoji-cloud span:nth-child(7){animation-delay:1.2s;}
+@keyframes floatEmoji{0%,100%{transform:translateY(0) rotate(-5deg) scale(1);}50%{transform:translateY(-16px) rotate(5deg) scale(1.12);}}
+.intro-line1{font-family:'Baloo 2',cursive;font-size:clamp(18px,4.5vw,34px);font-weight:800;background:linear-gradient(90deg,#FFD700,#FFA500,#f472b6,#a78bfa,#60d3f8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:300%;animation:shimmer 2.5s linear infinite;line-height:1.35;}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:300%}}
+.intro-line2{color:rgba(255,255,255,0.55);font-size:clamp(13px,2.5vw,18px);font-weight:700;margin-top:4px;}
+.intro-sub{color:rgba(255,255,255,0.35);font-size:13px;font-weight:700;letter-spacing:3px;animation:blinkAnim 1.4s ease-in-out infinite;margin-top:8px;}
+@keyframes blinkAnim{0%,100%{opacity:0.3}50%{opacity:1}}
+.intro-bar{width:min(280px,75vw);height:4px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-top:8px;}
+.intro-bar-fill{height:100%;background:linear-gradient(90deg,#a78bfa,#60d3f8,#4ade80,#FFD700);background-size:200%;animation:loadBar 2.6s ease forwards,shimmer 1s linear infinite;}
+@keyframes loadBar{from{width:0}to{width:100%}}
+
+/* NEWS TICKER */
+.news-ticker{background:linear-gradient(90deg,rgba(167,139,250,0.18),rgba(96,211,248,0.12));border-bottom:1px solid var(--card-border);padding:9px 0;overflow:hidden;}
+.ticker-inner{display:flex;white-space:nowrap;animation:tickerScroll 32s linear infinite;}
+.ticker-inner:hover{animation-play-state:paused;}
+.ticker-item{padding:0 36px;font-size:13px;font-weight:700;color:var(--accent2);}
+.ticker-dot{color:var(--gold);margin-right:7px;}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* THEME BTN */
+.theme-btn{position:fixed;top:14px;right:14px;z-index:500;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--card-border);color:var(--text);font-size:20px;cursor:pointer;backdrop-filter:blur(10px);transition:all 0.3s;display:flex;align-items:center;justify-content:center;}
+.theme-btn:hover{transform:scale(1.1);}
+
+/* HEADER */
+header{text-align:center;padding:48px 20px 28px;position:relative;}
+.school-logo{width:80px;height:80px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 16px;box-shadow:0 0 40px rgba(167,139,250,0.5);animation:pulse 3s ease-in-out infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 40px rgba(167,139,250,0.5);}50%{box-shadow:0 0 70px rgba(167,139,250,0.9);}}
+header h1{font-family:'Baloo 2',cursive;font-size:clamp(24px,5vw,42px);font-weight:800;background:linear-gradient(90deg,var(--gold),var(--accent2),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.5px;}
+header p{margin-top:8px;font-size:14px;color:rgba(240,234,255,0.55);font-weight:600;}
+
+/* NEON BATTLE */
+.neon-battle{max-width:900px;margin:0 auto;padding:8px 16px 16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.neon-card{flex:1;min-width:130px;background:var(--card);border:1.5px solid var(--card-border);border-radius:14px;padding:14px;text-align:center;backdrop-filter:blur(10px);cursor:pointer;transition:all 0.3s;}
+.neon-card.leader{animation:neonPulse 2s ease-in-out infinite;}
+@keyframes neonPulse{0%,100%{box-shadow:0 0 10px rgba(255,215,0,0.3);}50%{box-shadow:0 0 35px rgba(255,215,0,0.85),0 0 65px rgba(255,165,0,0.4);}}
+.neon-score{font-family:'Baloo 2',cursive;font-size:26px;font-weight:800;}
+.neon-name{font-size:12px;font-weight:700;margin-top:4px;opacity:0.65;}
+
+/* STATS */
+.stats-bar{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:0 16px 18px;max-width:700px;margin:0 auto;}
+.stat-card{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:14px 18px;text-align:center;flex:1;min-width:95px;backdrop-filter:blur(10px);}
+.stat-num{font-family:'Baloo 2',cursive;font-size:24px;font-weight:800;color:var(--accent2);}
+.stat-label{font-size:10px;font-weight:700;color:rgba(240,234,255,0.45);margin-top:2px;text-transform:uppercase;letter-spacing:1px;}
+
+/* WEEK CHAMP */
+.week-champ{max-width:860px;margin:0 auto;padding:0 16px 16px;}
+.week-champ-card{background:linear-gradient(135deg,rgba(255,215,0,0.13),rgba(255,165,0,0.07));border:2px solid rgba(255,215,0,0.35);border-radius:16px;padding:14px 20px;display:flex;align-items:center;gap:14px;backdrop-filter:blur(10px);}
+.wc-icon{font-size:34px;animation:wobble 3s ease-in-out infinite;}
+@keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.wc-info h3{font-family:'Baloo 2',cursive;font-size:15px;color:var(--gold);}
+.wc-info p{font-size:13px;opacity:0.65;}
+
+/* TABS */
+.tabs{display:flex;justify-content:center;gap:7px;padding:10px 16px;flex-wrap:wrap;}
+.tab-btn{padding:8px 16px;border:2px solid var(--card-border);background:var(--card);color:var(--text);border-radius:50px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;transition:all 0.25s;backdrop-filter:blur(10px);}
+.tab-btn:hover{border-color:var(--accent);background:rgba(167,139,250,0.15);}
+.tab-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(167,139,250,0.5);transform:translateY(-2px);}
+
+/* PODIUM */
+.podium-section{padding:10px 20px 28px;max-width:700px;margin:0 auto;}
+.podium-title{text-align:center;font-family:'Baloo 2',cursive;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:18px;letter-spacing:1px;}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;height:180px;}
+.podium-item{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;max-width:160px;}
+.podium-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0;}
+.podium-name{font-size:12px;font-weight:700;text-align:center;line-height:1.3;}
+.podium-score{font-family:'Baloo 2',cursive;font-size:18px;font-weight:800;}
+.podium-block{width:100%;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center;font-size:28px;}
+.place-1 .podium-avatar{background:linear-gradient(135deg,#FFD700,#FFA500);color:#3a2a00;border:3px solid #FFD700;}
+.place-2 .podium-avatar{background:linear-gradient(135deg,#C0C0C0,#a0a0a0);color:#2a2a2a;border:3px solid #C0C0C0;}
+.place-3 .podium-avatar{background:linear-gradient(135deg,#CD7F32,#a05a20);color:#2a1500;border:3px solid #CD7F32;}
+.place-1 .podium-score{color:var(--gold);}
+.place-2 .podium-score{color:var(--silver);}
+.place-3 .podium-score{color:var(--bronze);}
+.place-1 .podium-block{background:linear-gradient(180deg,rgba(255,215,0,0.3),rgba(255,165,0,0.1));height:90px;box-shadow:0 0 20px rgba(255,215,0,0.3);}
+.place-2 .podium-block{background:linear-gradient(180deg,rgba(192,192,192,0.25),rgba(160,160,160,0.1));height:65px;}
+.place-3 .podium-block{background:linear-gradient(180deg,rgba(205,127,50,0.25),rgba(160,90,32,0.1));height:50px;}
+
+/* LIST */
+.list-section{max-width:860px;margin:0 auto;padding:0 16px 60px;}
+.class-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 4px;}
+.class-title{font-family:'Baloo 2',cursive;font-size:22px;font-weight:800;}
+.class-count{font-size:13px;background:var(--card);border:1px solid var(--card-border);padding:4px 12px;border-radius:20px;color:rgba(240,234,255,0.55);}
+.student-grid{display:flex;flex-direction:column;gap:8px;}
+.student-row{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:13px 16px;display:flex;align-items:center;gap:11px;backdrop-filter:blur(10px);transition:all 0.25s;animation:fadeIn 0.4s ease both;cursor:pointer;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.student-row:hover{border-color:var(--accent);background:rgba(167,139,250,0.1);transform:translateX(4px);}
+.student-row.gold-border{border-color:var(--gold);box-shadow:0 0 12px rgba(255,215,0,0.28);}
+.rank-badge{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;}
+.rank-1{background:linear-gradient(135deg,#FFD700,#FFA500);color:#3a2a00;}
+.rank-2{background:linear-gradient(135deg,#C0C0C0,#a0a0a0);color:#2a2a2a;}
+.rank-3{background:linear-gradient(135deg,#CD7F32,#a05a20);color:white;}
+.rank-other{background:rgba(255,255,255,0.08);color:rgba(240,234,255,0.5);}
+.av-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:2px solid var(--card-border);background:rgba(255,255,255,0.05);}
+.av-circle.gold-ring{border-color:var(--gold);box-shadow:0 0 8px rgba(255,215,0,0.45);}
+.stu-info{flex:1;min-width:0;}
+.stu-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stu-badges{display:flex;gap:3px;margin-top:2px;flex-wrap:wrap;}
+.badge-chip{font-size:13px;}
+.stu-cls{font-size:11px;color:var(--accent);font-weight:600;margin-top:1px;}
+.score-section{display:flex;align-items:center;gap:7px;}
+.score-bar-wrap{width:55px;height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;}
+.score-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.8s;}
+.score-num{font-family:'Baloo 2',cursive;font-size:17px;font-weight:800;color:var(--accent2);min-width:34px;text-align:right;}
+.add-btn{width:30px;height:30px;border-radius:50%;border:2px solid var(--green);background:transparent;color:var(--green);font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;}
+.add-btn:hover{background:var(--green);color:#0f0c29;transform:scale(1.15);}
+.sub-btn{width:30px;height:30px;border-radius:50%;border:2px solid var(--pink);background:transparent;color:var(--pink);font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;}
+.sub-btn:hover{background:var(--pink);color:#0f0c29;transform:scale(1.15);}
+
+/* SEARCH + EXPORT */
+.search-wrap{max-width:860px;margin:0 auto 14px;padding:0 16px;}
+.search-input{width:100%;padding:13px 20px;background:var(--card);border:1px solid var(--card-border);border-radius:50px;color:var(--text);font-family:'Nunito',sans-serif;font-size:15px;outline:none;backdrop-filter:blur(10px);transition:all 0.2s;}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 20px rgba(167,139,250,0.2);}
+.search-input::placeholder{color:rgba(240,234,255,0.28);}
+.export-bar{max-width:860px;margin:0 auto 14px;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;}
+.export-btn{padding:9px 18px;background:var(--card);border:1px solid var(--card-border);border-radius:50px;color:var(--text);font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;backdrop-filter:blur(10px);}
+.export-btn:hover{border-color:var(--accent);background:rgba(167,139,250,0.15);}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.78);backdrop-filter:blur(10px);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;padding:16px;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:linear-gradient(135deg,#1e1a3a,#2a2550);border:1px solid var(--card-border);border-radius:24px;padding:26px;width:min(490px,100%);box-shadow:0 20px 60px rgba(0,0,0,0.5);transform:scale(0.92);transition:transform 0.3s;max-height:88vh;overflow-y:auto;}
+.modal-overlay.open .modal{transform:scale(1);}
+.modal h2{font-family:'Baloo 2',cursive;font-size:20px;margin-bottom:6px;color:var(--accent2);}
+.modal p{font-size:13px;color:rgba(240,234,255,0.55);margin-bottom:14px;}
+.modal label,.mlabel{font-size:13px;font-weight:700;display:block;margin-bottom:5px;color:var(--accent);}
+.modal select,.modal input,.msel,.minp{width:100%;padding:10px 14px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:14px;margin-bottom:13px;outline:none;transition:border-color 0.2s;}
+.modal select:focus,.modal input:focus{border-color:var(--accent);}
+.modal select option,.msel option{background:#1e1a3a;}
+.modal-actions{display:flex;gap:10px;margin-top:4px;}
+.btn-primary{flex:1;padding:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;color:white;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:all 0.2s;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(167,139,250,0.4);}
+.btn-secondary{padding:11px 18px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-danger{flex:1;padding:11px;background:linear-gradient(135deg,#f472b6,#fb923c);border:none;border-radius:12px;color:#2a0f1e;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;}
+
+/* PIN */
+#pinOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.94);backdrop-filter:blur(18px);z-index:1000;display:flex;align-items:center;justify-content:center;}
+.pin-box{background:linear-gradient(135deg,#1e1a3a,#2a2550);border:1px solid var(--card-border);border-radius:24px;padding:32px;width:min(340px,88vw);text-align:center;}
+.pin-box h2{font-family:'Baloo 2',cursive;font-size:22px;color:var(--accent2);margin-bottom:6px;}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:18px 0;}
+.pin-dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--accent);background:transparent;transition:all 0.2s;}
+.pin-dot.filled{background:var(--accent);}
+.pin-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px;}
+.pin-key{padding:15px;background:var(--card);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-size:18px;font-weight:800;cursor:pointer;transition:all 0.15s;font-family:'Baloo 2',cursive;}
+.pin-key:hover{background:rgba(167,139,250,0.2);border-color:var(--accent);}
+.pin-key:active{transform:scale(0.94);}
+.pin-error{color:#f472b6;font-size:12px;margin-top:7px;font-weight:700;animation:shake 0.3s ease;min-height:16px;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* PROFILE */
+.profile-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.profile-av{width:68px;height:68px;border-radius:50%;font-size:34px;display:flex;align-items:center;justify-content:center;border:3px solid var(--accent);background:rgba(167,139,250,0.12);}
+.profile-av.gold-ring{border-color:var(--gold);box-shadow:0 0 14px rgba(255,215,0,0.45);}
+.avatar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 14px;}
+.av-opt{font-size:22px;cursor:pointer;padding:6px;border-radius:10px;text-align:center;border:2px solid transparent;transition:all 0.15s;}
+.av-opt:hover,.av-opt.selected{border-color:var(--accent);background:rgba(167,139,250,0.15);}
+.badges-grid{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;}
+.badge-item{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;}
+.badge-locked{opacity:0.3;}
+.chart-wrap{position:relative;height:130px;margin-top:10px;}
+
+/* LOG */
+.log-full-table{width:100%;border-collapse:collapse;font-size:12px;}
+.log-full-table th{text-align:left;padding:9px 12px;background:rgba(255,255,255,0.04);font-weight:700;color:var(--accent);border-bottom:1px solid var(--card-border);}
+.log-full-table td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.04);}
+.log-full-table tr:hover td{background:rgba(167,139,250,0.05);}
+.log-plus{color:var(--green);font-weight:700;}
+.log-minus{color:var(--pink);font-weight:700;}
+
+/* RANDOMIZER */
+#randomizerSection{max-width:600px;margin:0 auto;padding:16px 16px 60px;text-align:center;}
+.rand-btn{padding:18px 36px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--gold));border:none;border-radius:50px;color:white;font-family:'Baloo 2',cursive;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 6px 28px rgba(167,139,250,0.5);transition:all 0.3s;}
+.rand-btn:hover{transform:translateY(-4px) scale(1.05);}
+.rand-result{margin-top:26px;padding:26px;background:var(--card);border:2px solid var(--accent);border-radius:22px;backdrop-filter:blur(10px);animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes popIn{from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}}
+.rand-big{font-size:58px;}
+.rand-name{font-family:'Baloo 2',cursive;font-size:26px;font-weight:800;color:var(--gold);}
+
+/* DUEL */
+#duelSection{max-width:680px;margin:0 auto;padding:0 16px 60px;}
+.duel-card{background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:22px;backdrop-filter:blur(10px);margin-bottom:14px;}
+.duel-vs{display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-size:26px;font-weight:800;color:var(--pink);margin:10px 0;}
+.duel-item{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:10px;margin-bottom:7px;}
+
+/* MARKET */
+#marketSection{max-width:700px;margin:0 auto;padding:0 16px 60px;}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;}
+.market-item{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:18px;text-align:center;backdrop-filter:blur(10px);transition:all 0.25s;}
+.market-item:hover{border-color:var(--accent);transform:translateY(-4px);}
+.market-icon{font-size:38px;margin-bottom:9px;}
+.market-title{font-weight:800;font-size:14px;margin-bottom:5px;}
+.market-desc{font-size:11px;opacity:0.55;margin-bottom:10px;}
+.market-cost{font-family:'Baloo 2',cursive;font-size:17px;font-weight:800;color:var(--gold);}
+.market-buy-btn{margin-top:9px;padding:7px 14px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:50px;color:white;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;}
+
+/* ARCHIVE */
+#archiveSection{max-width:860px;margin:0 auto;padding:0 16px 60px;}
+.archive-q{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:18px;margin-bottom:14px;backdrop-filter:blur(10px);}
+.archive-q h3{font-family:'Baloo 2',cursive;font-size:17px;color:var(--gold);margin-bottom:10px;}
+
+/* ADD SECTION */
+#addSection{max-width:520px;margin:0 auto;padding:0 16px 60px;}
+.add-card{background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:26px;backdrop-filter:blur(10px);}
+.add-card h2{font-family:'Baloo 2',cursive;font-size:21px;color:var(--accent2);margin-bottom:5px;}
+.add-card p{font-size:13px;color:rgba(240,234,255,0.45);margin-bottom:18px;}
+.add-card label{font-size:13px;font-weight:700;display:block;margin-bottom:5px;color:var(--accent);}
+.add-card select,.add-card input[type=number],.add-card input[type=text]{width:100%;padding:10px 14px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:14px;margin-bottom:13px;outline:none;}
+.add-card select option{background:#1e1a3a;}
+
+/* LOG SECTION */
+#logSection{max-width:860px;margin:0 auto;padding:0 16px 60px;overflow-x:auto;}
+
+/* AI MENTOR */
+.ai-float{position:fixed;bottom:76px;right:18px;z-index:400;}
+.ai-btn{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;font-size:22px;cursor:pointer;box-shadow:0 4px 18px rgba(167,139,250,0.5);animation:floatBtn 3s ease-in-out infinite;}
+@keyframes floatBtn{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ai-bubble{position:absolute;bottom:62px;right:0;width:250px;background:linear-gradient(135deg,#1e1a3a,#2a2550);border:1px solid var(--card-border);border-radius:16px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,0.4);display:none;font-size:12px;line-height:1.6;}
+.ai-bubble.show{display:block;animation:popIn 0.3s ease;}
+.ai-bubble h4{color:var(--accent2);font-size:13px;margin-bottom:6px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;padding:11px 22px;border-radius:50px;font-weight:700;font-size:13px;z-index:600;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);white-space:nowrap;box-shadow:0 6px 22px rgba(167,139,250,0.5);max-width:88vw;text-align:center;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* MISC */
+.section-title{font-family:'Baloo 2',cursive;font-size:22px;font-weight:800;color:var(--accent2);margin-bottom:18px;}
+.hidden{display:none !important;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(167,139,250,0.3);border-radius:3px;}
+@media(max-width:580px){
+  .score-bar-wrap{display:none;}
+  .student-row{padding:10px 11px;gap:8px;}
+  .tabs{gap:5px;}
+  .tab-btn{padding:7px 12px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="introScreen">
+  <div class="emoji-cloud">
+    <span>🏫</span><span>⭐</span><span>🏆</span><span>📚</span><span>🥇</span><span>🎯</span><span>🚀</span>
+  </div>
+  <div class="intro-line1">G'ijduvon tumani 69-chi maktab<br>o'quvchilari uchun</div>
+  <div class="intro-line2">Maxsudov Asilbek tomonidan yaratilgan</div>
+  <div class="intro-sub">⬤ &nbsp; YUKLANMOQDA &nbsp; ⬤</div>
+  <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+</div>
+
+<!-- PIN -->
+<div id="pinOverlay" class="hidden">
+  <div class="pin-box">
+    <div style="font-size:46px;margin-bottom:8px;">🔐</div>
+    <h2>O'qituvchi Paneli</h2>
+    <p style="font-size:12px;opacity:0.5;margin-top:3px;">PIN-kod kiriting (sukut: 1234)</p>
+    <div class="pin-dots">
+      <div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div>
+      <div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div>
+    </div>
+    <div id="pinError" class="pin-error"></div>
+    <div class="pin-keypad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" onclick="pinClear()" style="font-size:13px;">⌫</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" onclick="pinCancel()" style="font-size:12px;">✕</button>
+    </div>
+  </div>
+</div>
+
+<button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+
+<div class="wrapper">
+
+<!-- TICKER -->
+<div class="news-ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span class="ticker-item"><span class="ticker-dot">⚡</span>5-A sinf o'quvchisi Amonova Aziza matematika olimpiadasida 1-o'rin oldi!</span>
+    <span class="ticker-item"><span class="ticker-dot">🏆</span>Eng faol sinf bu hafta aniqlandi — davom eting!</span>
+    <span class="ticker-item"><span class="ticker-dot">🌟</span>Hafta faoli tez kunda e'lon qilinadi!</span>
+    <span class="ticker-item"><span class="ticker-dot">🎯</span>Yangi chorakda ballar nolga tushuriladi — hoziroq harakatlanib g'olib bo'ling!</span>
+    <span class="ticker-item"><span class="ticker-dot">📢</span>G'ijduvon 69-maktab reyting tizimiga xush kelibsiz!</span>
+    <span class="ticker-item"><span class="ticker-dot">⭐</span>100 ball to'plagan o'quvchiga maxsus nishon beriladi!</span>
+    <span class="ticker-item"><span class="ticker-dot">⚡</span>5-A sinf o'quvchisi Amonova Aziza matematika olimpiadasida 1-o'rin oldi!</span>
+    <span class="ticker-item"><span class="ticker-dot">🏆</span>Eng faol sinf bu hafta aniqlandi — davom eting!</span>
+    <span class="ticker-item"><span class="ticker-dot">🌟</span>Hafta faoli tez kunda e'lon qilinadi!</span>
+    <span class="ticker-item"><span class="ticker-dot">🎯</span>Yangi chorakda ballar nolga tushuriladi — hoziroq harakatlanib g'olib bo'ling!</span>
+    <span class="ticker-item"><span class="ticker-dot">📢</span>G'ijduvon 69-maktab reyting tizimiga xush kelibsiz!</span>
+    <span class="ticker-item"><span class="ticker-dot">⭐</span>100 ball to'plagan o'quvchiga maxsus nishon beriladi!</span>
+  </div>
+</div>
+
+<header>
+  <div class="school-logo">🏫</div>
+  <h1>Maktab Reyting Tizimi</h1>
+  <p>⭐ G'ijduvon tumani 69-chi maktab — 5, 6, 7, 8-sinflar</p>
+</header>
+
+<div class="neon-battle" id="neonBattle"></div>
+
+<div class="stats-bar">
+  <div class="stat-card"><div class="stat-num" id="totalStudents">0</div><div class="stat-label">Jami o'quvchi</div></div>
+  <div class="stat-card"><div class="stat-num" id="totalBalls">0</div><div class="stat-label">Jami ball</div></div>
+  <div class="stat-card"><div class="stat-num" id="avgBall">0</div><div class="stat-label">O'rtacha</div></div>
+  <div class="stat-card"><div class="stat-num" id="topClass">—</div><div class="stat-label">Yetakchi sinf</div></div>
+</div>
+
+<div class="week-champ" id="weekChampWrap">
+  <div class="week-champ-card">
+    <div class="wc-icon">🔥</div>
+    <div class="wc-info"><h3>Hafta faoli</h3><p id="weekChampName">Aniqlanmoqda...</p></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('all')">🏆 Reyting</button>
+  <button class="tab-btn" onclick="showTab('5A')">5-A</button>
+  <button class="tab-btn" onclick="showTab('6A')">6-A</button>
+  <button class="tab-btn" onclick="showTab('7A')">7-A</button>
+  <button class="tab-btn" onclick="showTab('8A')">8-A</button>
+  <button class="tab-btn" onclick="requirePin('add')">➕ Ball</button>
+  <button class="tab-btn" onclick="showTab('duel')">⚔️ Duel</button>
+  <button class="tab-btn" onclick="showTab('market')">🎁 Do'kon</button>
+  <button class="tab-btn" onclick="showTab('rand')">🎟️ Omad</button>
+  <button class="tab-btn" onclick="requirePin('log')">📋 Tarix</button>
+  <button class="tab-btn" onclick="requirePin('archive')">📅 Arxiv</button>
+</div>
+
+<div class="podium-section" id="podiumSection">
+  <div class="podium-title">🥇 Top 3 Eng Faol O'quvchilar</div>
+  <div class="podium" id="podiumContainer"></div>
+</div>
+
+<div class="search-wrap" id="searchWrap">
+  <input class="search-input" type="text" id="searchInput" placeholder="🔍 O'quvchi qidirish..." oninput="renderList()">
+</div>
+<div class="export-bar" id="exportBar">
+  <button class="export-btn" onclick="exportCSV()">📥 Excel (CSV)</button>
+  <button class="export-btn" onclick="exportPDF()">📄 PDF</button>
+  <button class="export-btn" onclick="requirePin('archive')">📅 Chorak Arxivi</button>
+</div>
+
+<div class="list-section" id="listSection"></div>
+
+<!-- ADD -->
+<div id="addSection" class="hidden">
+  <div class="add-card">
+    <h2>🎯 Ball Qo'shish / Ayirish</h2>
+    <p>O'quvchini tanlang va ball miqdorini kiriting</p>
+    <label>Sinf</label>
+    <select id="addClassSelect" onchange="updateStudentSelect()">
+      <option value="">— Sinf tanlang —</option>
+      <option value="5A">5-"A" sinf</option><option value="6A">6-"A" sinf</option>
+      <option value="7A">7-"A" sinf</option><option value="8A">8-"A" sinf</option>
+    </select>
+    <label>O'quvchi</label>
+    <select id="addStudentSelect"><option value="">— Avval sinf tanlang —</option></select>
+    <label>Ball miqdori</label>
+    <input type="number" id="addScoreInput" min="1" max="200" value="5">
+    <label>Sabab / Izoh</label>
+    <select id="addReasonSelect">
+      <option>Fan olimpiadasi</option><option>Maktab tanlovlari</option>
+      <option>Dars faolligi</option><option>Jamoat ishlari</option>
+      <option>Sport musobaqa</option><option>Ijodiy ish</option>
+      <option>Kitobxonlik uchun</option><option>Intizom uchun</option>
+      <option>Vazifa bajarilmagani uchun</option><option>Tartib buzgani uchun</option>
+      <option>Boshqa</option>
+    </select>
+    <label>Qo'shimcha izoh (ixtiyoriy)</label>
+    <input type="text" id="addNoteInput" placeholder="Masalan: 1-o'rin, viloyat olimpiadasi">
+    <div style="display:flex;gap:10px;">
+      <button onclick="addScore(1)" class="btn-primary">✅ Ball Qo'shish</button>
+      <button onclick="addScore(-1)" class="btn-danger">➖ Ball Ayirish</button>
+    </div>
+  </div>
+</div>
+
+<!-- DUEL -->
+<div id="duelSection" class="hidden">
+  <div class="section-title">⚔️ Duel — Bilimlar Jangi</div>
+  <div class="duel-card">
+    <p style="font-size:13px;opacity:0.65;margin-bottom:14px;">Ikkita o'quvchini tanlang. O'qituvchi hakam bo'ladi. G'olibga bonus ball!</p>
+    <div class="mlabel">1-o'quvchi</div>
+    <select id="duel1Class" class="msel" onchange="updDuel(1)" style="width:100%;padding:9px 14px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:13px;margin-bottom:9px;outline:none;">
+      <option value="">Sinf</option><option value="5A">5-A</option><option value="6A">6-A</option><option value="7A">7-A</option><option value="8A">8-A</option>
+    </select>
+    <select id="duel1Student" style="width:100%;padding:9px 14px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:13px;margin-bottom:14px;outline:none;"><option>O'quvchi</option></select>
+    <div class="duel-vs">VS</div>
+    <div class="mlabel" style="margin-top:10px;">2-o'quvchi</div>
+    <select id="duel2Class" style="width:100%;padding:9px 14px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:13px;margin-bottom:9px;outline:none;" onchange="updDuel(2)">
+      <option value="">Sinf</option><option value="5A">5-A</option><option value="6A">6-A</option><option value="7A">7-A</option><option value="8A">8-A</option>
+    </select>
+    <select id="duel2Student" style="width:100%;padding:9px 14px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:13px;margin-bottom:14px;outline:none;"><option>O'quvchi</option></select>
+    <div class="mlabel">Fan</div>
+    <select id="duelSubj" style="width:100%;padding:9px 14px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:13px;margin-bottom:14px;outline:none;">
+      <option>Matematika</option><option>Ona tili</option><option>Ingliz tili</option><option>Tarix</option><option>Biologiya</option><option>Fizika</option><option>Kimyo</option><option>Geografiya</option>
+    </select>
+    <button onclick="requirePin('startDuel')" class="btn-primary" style="width:100%;padding:13px;">⚔️ Duelni Boshlash</button>
+  </div>
+  <div style="font-family:'Baloo 2',cursive;font-size:16px;color:var(--gold);margin:18px 0 10px;">Duel tarixi</div>
+  <div id="duelList"></div>
+</div>
+
+<!-- MARKET -->
+<div id="marketSection" class="hidden">
+  <div class="section-title">🎁 Bonus Do'koni</div>
+  <div class="market-grid" id="marketGrid"></div>
+</div>
+
+<!-- RANDOMIZER -->
+<div id="randomizerSection" class="hidden">
+  <div class="section-title" style="margin-bottom:8px;">🎟️ Omadli Chipta</div>
+  <p style="opacity:0.55;font-size:13px;margin-bottom:20px;">Kimni doskaga chaqirish? Bosing va taqdir hal qilsin!</p>
+  <select id="randClass" style="padding:11px 20px;background:var(--card);border:1px solid var(--card-border);border-radius:50px;color:var(--text);font-family:'Nunito',sans-serif;font-size:14px;margin-bottom:18px;outline:none;">
+    <option value="all">Barcha sinflar</option>
+    <option value="5A">5-A</option><option value="6A">6-A</option><option value="7A">7-A</option><option value="8A">8-A</option>
+  </select><br>
+  <button class="rand-btn" onclick="spinRandom()">🎲 Tasodifiy O'quvchi!</button>
+  <div id="randResult" style="display:none;"></div>
+</div>
+
+<!-- LOG -->
+<div id="logSection" class="hidden">
+  <div class="section-title">📋 Ball Tarixi (Log)</div>
+  <div style="overflow-x:auto;">
+    <table class="log-full-table"><thead><tr><th>Vaqt</th><th>O'quvchi</th><th>Sinf</th><th>Ball</th><th>Sabab</th><th>Izoh</th></tr></thead>
+    <tbody id="logBody"></tbody></table>
+  </div>
+</div>
+
+<!-- ARCHIVE -->
+<div id="archiveSection" class="hidden">
+  <div class="section-title">📅 Choraklik Arxiv</div>
+  <div id="archiveList"></div>
+  <div style="background:var(--card);border:1.5px solid rgba(244,114,182,0.38);border-radius:16px;padding:18px;margin-top:18px;">
+    <h3 style="font-family:'Baloo 2',cursive;color:var(--pink);margin-bottom:8px;">⚠️ Yangi Chorakni Boshlash</h3>
+    <p style="font-size:12px;opacity:0.6;margin-bottom:12px;">Joriy ballar arxivga saqlanib, nolga tushiriladi.</p>
+    <button onclick="requirePin('do_season')" class="btn-danger" style="padding:11px 22px;">🔄 Yangi Chorakni Boshlash</button>
+  </div>
+</div>
+
+</div>
+
+<!-- AI MENTOR -->
+<div class="ai-float">
+  <div class="ai-bubble" id="aiBubble"><h4>🤖 AI Mentor</h4><div id="aiText">...</div></div>
+  <button class="ai-btn" onclick="toggleMentor()">🤖</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal" style="max-width:520px;">
+    <div class="profile-header">
+      <div class="profile-av" id="pAv"></div>
+      <div>
+        <h2 id="pName" style="font-family:'Baloo 2',cursive;font-size:20px;"></h2>
+        <div id="pCls" style="font-size:13px;color:var(--accent);font-weight:600;margin-top:2px;"></div>
+        <div id="pScore" style="font-family:'Baloo 2',cursive;font-size:22px;color:var(--gold);margin-top:2px;"></div>
+      </div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;">Avatar tanlash:</div>
+    <div class="avatar-grid" id="avatarGrid"></div>
+    <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;">Nishonlar:</div>
+    <div class="badges-grid" id="badgesGrid"></div>
+    <div style="font-size:12px;font-weight:700;color:var(--accent);margin:10px 0 6px;">Ball o'sishi grafigi:</div>
+    <div class="chart-wrap"><canvas id="pChart"></canvas></div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button onclick="showQRModal()" class="export-btn">📱 QR-kod</button>
+      <button onclick="closeModal('profileModal')" class="btn-secondary">Yopish</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR MODAL -->
+<div class="modal-overlay" id="qrModal">
+  <div class="modal" style="max-width:320px;text-align:center;">
+    <h2>📱 Ota-ona QR-kodi</h2>
+    <p id="qrName"></p>
+    <canvas id="qrCanvas" style="border-radius:10px;border:4px solid white;margin:14px auto;display:block;"></canvas>
+    <p style="font-size:11px;opacity:0.45;margin-bottom:14px;">Skanerlash orqali faqat ko'rish rejimi ochiladi</p>
+    <button onclick="closeModal('qrModal')" class="btn-secondary">Yopish</button>
+  </div>
+</div>
+
+<!-- DUEL RESULT MODAL -->
+<div class="modal-overlay" id="duelModal">
+  <div class="modal" style="max-width:380px;text-align:center;">
+    <div style="font-size:52px;margin-bottom:10px;">⚔️</div>
+    <h2 id="duelTitle">Duel natijasi</h2>
+    <p id="duelText" style="margin-bottom:16px;"></p>
+    <label style="text-align:left;display:block;">G'olib:</label>
+    <select id="duelWinner" style="width:100%;padding:10px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;margin-bottom:13px;outline:none;"></select>
+    <label style="text-align:left;display:block;">Bonus ball:</label>
+    <input type="number" id="duelBonus" value="10" min="1" max="50" style="width:100%;padding:10px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;margin-bottom:13px;outline:none;">
+    <div class="modal-actions">
+      <button onclick="confirmDuel()" class="btn-primary">✅ Tasdiqlash</button>
+      <button onclick="closeModal('duelModal')" class="btn-secondary">Bekor</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====== DATA ======
+const STUDENTS = {
+  '5A':["Amonova Aziza","Asadov Asilbek","Avazova Zarina","Bahodirova Ansora","Erkinov Elbek","Hikmatova Ruxsora","Ibragimova Dilorom","O'tkirova Durdona","Umarov Jasurbek","Ubaydullayeva Munisa","Shodmonova Shahribonu","Rustamov Ruslan","Xayrullayev Jasurbek","Shahrizodova Iqboloy","Zaripov Zohidshoh","Bozorova Shahnoza","Komilova Zarina","Qadamboyeva Aziza","Ravshanova Marjona","Majidov Mironshoh","To'xtasinov Firdavs","Tursunova Shahribonu"],
+  '6A':["Akmalov Amirxon","Vohidova Rayhona","Sadriddinova Zarina","Zayniyev Sherzod","Azimov Zohirbek","Bahronov Azamat","Izzatullayeva Shirina","Fayzulloyev Firdavs","Zokirov Sardor","Sheraliyev Javohir","Munirova Munisa","Bahronova Mehrangiz","Rahmatullayeva Dilnoza","Boboqulova Sabrina","Ismatullayev Jahongir","Malikov Jahongir","G'ofurova Sadoqat","G'aybullayeva Go'zal","Ixtiyorova Sevara","Zayniyev Asilbek","To'ymurodov Diyorbek","Farhodov Imronbek"],
+  '7A':["Azimboyeva Shirina","Bahodirova Sabrina","Hamzayev Shamshod","Ismoilov Ibrohim","Istamova Rayhona","Istamov Azizbek","Istamov Bahromjon","Jabborova Jasmina","Kamolov Elyor","Olimova Donoxon","Rustamova Ruhshona","Ramazonova Sabrina","Sunnativa Gulira'no","Rahmatova Shahina","Shahrizodova Parizoda","Zayniyeva Dinara","Zaripov Zamonali","Sharipov Alisher","Zoirov Odilbek","Xayrullayeva Sabrina","To'qtasinova Nilufar","Yondashev Azizjon"],
+  '8A':["Ahadova Sabohat","Bafoyev Muhammad","Bafoyev Dilshod","Hasanova Sevinch","Ismoilova Mehrigiyo","Vohidova Ra'no","Shodmonova Shahrizoda","O'tkirova Dilsora","Fazliddinova Intizora","Madyoqubova Sabrina","Boltayeva Ruxshona"]
+};
+const CLASS_LABELS={'5A':'5-"A" sinf','6A':'6-"A" sinf','7A':'7-"A" sinf','8A':'8-"A" sinf'};
+const CLASS_COLORS={'5A':'#a78bfa','6A':'#60d3f8','7A':'#4ade80','8A':'#f472b6'};
+const AVATARS=['😊','🦁','🐯','🦊','🐼','🦄','🚀','⭐','🎯','🏆','🔥','💎','🌟','🦋','🐉','🎭','🎨','📚','🏅','🌈','🤖','👑'];
+const BADGES_DEF=[
+  {id:'kitobxon',icon:'📚',name:'Kitobxon',desc:'Kutubxona'},
+  {id:'intizomli',icon:'⏰',name:'Intizomli',desc:'Kechikmaslik'},
+  {id:'yordamchi',icon:'🤝',name:'Yordamchi',desc:'Sinf ishi'},
+  {id:'olimpiad',icon:'🏅',name:'Olimpiadachi',desc:'Olimpiada'},
+  {id:'sport',icon:'⚽',name:'Sportchi',desc:'Sport g\'alaba'},
+  {id:'top10',icon:'🌟',name:'Top-10',desc:'Umumiy Top-10'},
+  {id:'ball100',icon:'💯',name:'100 Ball',desc:'100 balliga yetish'},
+  {id:'hafta',icon:'🔥',name:'Hafta Faoli',desc:'Haftaning eng faoli'},
+];
+const MARKET_ITEMS=[
+  {icon:'😅',title:'Savol-javobdan ozod',desc:'1 marta javob bermaslik',cost:50},
+  {icon:'📖',title:'Kitob muddati +7 kun',desc:'Kutubxonadan ko\'proq',cost:30},
+  {icon:'🎁',title:'Qo\'shimcha imtihon',desc:'Yomon bahoni tuzatish',cost:80},
+  {icon:'🍬',title:'Erta tanaffus',desc:'Birinchi chiqish',cost:20},
+  {icon:'📝',title:'Uy vazifadan ozod',desc:'1 kun topshirmaslik',cost:60},
+  {icon:'🎭',title:'Sinfboshi bo\'lish',desc:'1 kun vazifa',cost:40},
+];
+const PIN_CODE='1234';
+let scores={},scoreLog=[],badges={},avatars={},scoreHistory={},duels=[],archives=[];
+let currentTab='all',isAdmin=false,pendingTab='',pinBuf='';
+let currentProfKey='',currentDuelData=null,profChartInst=null;
+
+// ====== STORAGE ======
+function load(){
+  const def=()=>{const s={};for(const c in STUDENTS)STUDENTS[c].forEach(n=>{s[c+'|'+n]=Math.floor(Math.random()*40)+5;});return s;};
+  try{scores=JSON.parse(localStorage.getItem('ms_scores')||'null')||def();}catch{scores=def();}
+  try{scoreLog=JSON.parse(localStorage.getItem('ms_log')||'[]');}catch{scoreLog=[];}
+  try{badges=JSON.parse(localStorage.getItem('ms_badges')||'{}');}catch{badges={};}
+  try{avatars=JSON.parse(localStorage.getItem('ms_avatars')||'{}');}catch{avatars={};}
+  try{scoreHistory=JSON.parse(localStorage.getItem('ms_hist')||'{}');}catch{scoreHistory={};}
+  try{duels=JSON.parse(localStorage.getItem('ms_duels')||'[]');}catch{duels=[];}
+  try{archives=JSON.parse(localStorage.getItem('ms_arc')||'[]');}catch{archives=[];}
+  if(localStorage.getItem('ms_theme')==='light')document.body.classList.add('light-mode');
+}
+const sv=()=>localStorage.setItem('ms_scores',JSON.stringify(scores));
+const svLog=()=>localStorage.setItem('ms_log',JSON.stringify(scoreLog.slice(0,600)));
+const svBadge=()=>localStorage.setItem('ms_badges',JSON.stringify(badges));
+const svAv=()=>localStorage.setItem('ms_avatars',JSON.stringify(avatars));
+const svHist=()=>localStorage.setItem('ms_hist',JSON.stringify(scoreHistory));
+const svDuel=()=>localStorage.setItem('ms_duels',JSON.stringify(duels));
+const svArc=()=>localStorage.setItem('ms_arc',JSON.stringify(archives));
+function getScore(c,n){return scores[c+'|'+n]||0;}
+function getAv(k){return avatars[k]||'😊';}
+function getWeek(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()}-W${Math.floor(d.getDate()/7)}`;}
+function getAllStudents(){const l=[];for(const c in STUDENTS)STUDENTS[c].forEach(n=>l.push({cls:c,name:n,score:getScore(c,n)}));return l.sort((a,b)=>b.score-a.score);}
+
+// ====== BADGES ======
+function checkBadges(cls,name){
+  const k=cls+'|'+name,sc=getScore(cls,name);
+  if(!badges[k])badges[k]=[];
+  const b=badges[k];
+  if(sc>=100&&!b.includes('ball100')){b.push('ball100');showToast(`💯 ${name} "100 Ball" nishonini oldi!`);}
+  const rank=getAllStudents().findIndex(s=>s.cls===cls&&s.name===name)+1;
+  if(rank<=10&&!b.includes('top10')){b.push('top10');showToast(`⭐ ${name} Top-10 ga kirdi!`);}
+  svBadge();
+}
+function grantBadge(cls,name,bid){
+  const k=cls+'|'+name;if(!badges[k])badges[k]=[];
+  if(!badges[k].includes(bid)){badges[k].push(bid);svBadge();showToast('🏅 Nishon berildi!');}
+}
+
+// ====== SCORE ======
+function quickScore(cls,name,delta){
+  if(!isAdmin){showToast('🔒 Faqat admin ball qo\'sha oladi!');return;}
+  scores[cls+'|'+name]=Math.max(0,getScore(cls,name)+delta);sv();
+  addLog(cls,name,delta,delta>0?"Tez qo'shish":"Tez ayirish",'');
+  checkBadges(cls,name);renderList();renderPodium();updateStats();renderNeonBattle();updateWeekChamp();
+  showToast(delta>0?`✅ +1: ${name}`:`➖ -1: ${name}`);
+}
+function addScore(dir){
+  const cls=document.getElementById('addClassSelect').value;
+  const name=document.getElementById('addStudentSelect').value;
+  const amt=parseInt(document.getElementById('addScoreInput').value)||5;
+  const rsn=document.getElementById('addReasonSelect').value;
+  const note=document.getElementById('addNoteInput').value;
+  if(!cls||!name){showToast('⚠️ Sinf va o\'quvchini tanlang!');return;}
+  const cur=getScore(cls,name);
+  scores[cls+'|'+name]=dir>0?cur+amt:Math.max(0,cur-amt);sv();
+  // Week history
+  const k=cls+'|'+name,wk=getWeek();
+  if(!scoreHistory[k])scoreHistory[k]={};
+  scoreHistory[k][wk]=(scoreHistory[k][wk]||0)+(dir*amt);
+  if(scoreHistory[k][wk]<0)scoreHistory[k][wk]=0;
+  svHist();
+  addLog(cls,name,dir*amt,rsn,note);
+  checkBadges(cls,name);
+  if(rsn.includes('olimpiad')||rsn.includes('tanlov'))grantBadge(cls,name,'olimpiad');
+  if(rsn.includes('Kitobxon'))grantBadge(cls,name,'kitobxon');
+  if(rsn.includes('Sport'))grantBadge(cls,name,'sport');
+  updateStudentSelect();renderPodium();renderList();updateStats();renderNeonBattle();updateWeekChamp();
+  showToast(dir>0?`✅ +${amt} ball: ${name}`:`➖ -${amt} ball: ${name} — ${rsn}`);
+}
+function addLog(cls,name,delta,rsn,note){
+  scoreLog.unshift({time:new Date().toLocaleString('uz-UZ'),cls,name,delta,rsn,note:note||'',score:getScore(cls,name)});
+  svLog();
+}
+function updateStudentSelect(){
+  const cls=document.getElementById('addClassSelect').value;
+  const sel=document.getElementById('addStudentSelect');
+  sel.innerHTML='';
+  if(!cls){sel.innerHTML='<option>— Avval sinf tanlang —</option>';return;}
+  STUDENTS[cls].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=`${n} (${getScore(cls,n)} ball)`;sel.appendChild(o);});
+}
+
+// ====== RENDER ======
+function renderPodium(){
+  const top3=getAllStudents().slice(0,3);
+  const order=[1,0,2];const places=[2,1,3];const medals=['🥈','🥇','🥉'];
+  const c=document.getElementById('podiumContainer');c.innerHTML='';
+  order.forEach((idx,pos)=>{
+    const s=top3[idx];if(!s)return;
+    const d=document.createElement('div');d.className=`podium-item place-${places[pos]}`;
+    d.innerHTML=`<div class="podium-avatar">${medals[pos]}</div><div class="podium-name">${s.name}<br><span style="color:${CLASS_COLORS[s.cls]};font-size:11px">${CLASS_LABELS[s.cls]}</span></div><div class="podium-score">${s.score} ball</div><div class="podium-block">${places[pos]}</div>`;
+    c.appendChild(d);
+  });
+}
+function renderList(){
+  const container=document.getElementById('listSection');
+  const search=(document.getElementById('searchInput').value||'').toLowerCase();
+  container.innerHTML='';
+  const allSorted=getAllStudents();const rankMap={};
+  allSorted.forEach((s,i)=>rankMap[s.cls+'|'+s.name]=i+1);
+  const cls2show=currentTab==='all'?Object.keys(STUDENTS):[currentTab];
+  cls2show.forEach(cls=>{
+    const students=STUDENTS[cls].map(n=>({name:n,score:getScore(cls,n),rank:rankMap[cls+'|'+n]}))
+      .filter(s=>!search||s.name.toLowerCase().includes(search)).sort((a,b)=>b.score-a.score);
+    if(!students.length)return;
+    const sec=document.createElement('div');sec.style.marginBottom='26px';
+    const maxS=students[0]?.score||1;
+    sec.innerHTML=`<div class="class-header"><div class="class-title" style="color:${CLASS_COLORS[cls]}">${CLASS_LABELS[cls]}</div><div class="class-count">${students.length} o'quvchi</div></div>
+    <div class="student-grid">${students.map((s,i)=>{
+      const rc=s.rank===1?'rank-1':s.rank===2?'rank-2':s.rank===3?'rank-3':'rank-other';
+      const bw=maxS>0?Math.round(s.score/maxS*100):0;
+      const k=cls+'|'+s.name;const av=getAv(k);const isTop=s.rank<=3;
+      const bdgs=(badges[k]||[]).slice(0,3).map(bid=>{const bd=BADGES_DEF.find(b=>b.id===bid);return bd?`<span class="badge-chip" title="${bd.name}">${bd.icon}`:''}).join('');
+      const sn=s.name.replace(/'/g,"&#39;").replace(/"/g,"&quot;");
+      return `<div class="student-row ${isTop?'gold-border':''}" style="animation-delay:${i*0.04}s" onclick="openProfile('${cls}','${sn}')">
+        <div class="rank-badge ${rc}">${s.rank}</div>
+        <div class="av-circle ${isTop?'gold-ring':''}">${av}</div>
+        <div class="stu-info">
+          <div class="stu-name">${s.name}</div>
+          <div class="stu-badges">${bdgs}</div>
+          <div class="stu-cls">${CLASS_LABELS[cls]}</div>
+        </div>
+        <div class="score-section">
+          <div class="score-bar-wrap"><div class="score-bar" style="width:${bw}%"></div></div>
+          <div class="score-num">${s.score}</div>
+          ${isAdmin?`<button class="sub-btn" onclick="event.stopPropagation();quickScore('${cls}','${sn}',-1)">−</button><button class="add-btn" onclick="event.stopPropagation();quickScore('${cls}','${sn}',1)">+</button>`:''}
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+    container.appendChild(sec);
+  });
+  updateStats();
+}
+function updateStats(){
+  const all=getAllStudents();
+  document.getElementById('totalStudents').textContent=all.length;
+  const tot=all.reduce((s,x)=>s+x.score,0);
+  document.getElementById('totalBalls').textContent=tot;
+  document.getElementById('avgBall').textContent=all.length?Math.round(tot/all.length):0;
+  const ct={};all.forEach(s=>{ct[s.cls]=(ct[s.cls]||0)+s.score;});
+  const top=Object.entries(ct).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('topClass').textContent=top?top[0]:'—';
+}
+function renderNeonBattle(){
+  const ct={};for(const c in STUDENTS)ct[c]=STUDENTS[c].reduce((s,n)=>s+getScore(c,n),0);
+  const sorted=Object.entries(ct).sort((a,b)=>b[1]-a[1]);
+  const el=document.getElementById('neonBattle');el.innerHTML='';
+  sorted.forEach(([cls,tot],i)=>{
+    const d=document.createElement('div');
+    d.className='neon-card'+(i===0?' leader':'');
+    d.style.borderColor=CLASS_COLORS[cls];
+    d.innerHTML=`${i===0?'<div style="font-size:22px">🏆</div>':''}<div class="neon-score" style="color:${CLASS_COLORS[cls]}">${tot}</div><div class="neon-name">${CLASS_LABELS[cls]}</div>`;
+    d.onclick=()=>showTab(cls);el.appendChild(d);
+  });
+}
+function updateWeekChamp(){
+  const wk=getWeek();let best=null,bestSc=0;
+  for(const cls in STUDENTS)STUDENTS[cls].forEach(n=>{
+    const k=cls+'|'+n;const ws=(scoreHistory[k]&&scoreHistory[k][wk])||0;
+    if(ws>bestSc){bestSc=ws;best={cls,name:n};}
+  });
+  const el=document.getElementById('weekChampName');
+  if(best&&bestSc>0){el.textContent=`${best.name} — ${CLASS_LABELS[best.cls]} (+${bestSc} ball)`;grantBadge(best.cls,best.name,'hafta');}
+  else el.textContent='Hali aniqlanmagan';
+}
+
+// ====== TABS ======
+function showTab(tab){
+  currentTab=tab;
+  const tabs=['all','5A','6A','7A','8A','add','duel','market','rand','log','archive'];
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',tabs[i]===tab));
+  const isList=['all','5A','6A','7A','8A'].includes(tab);
+  document.getElementById('podiumSection').style.display=tab==='all'?'':'none';
+  document.getElementById('searchWrap').style.display=isList?'':'none';
+  document.getElementById('exportBar').style.display=isList?'':'none';
+  document.getElementById('listSection').style.display=isList?'':'none';
+  document.getElementById('weekChampWrap').style.display=tab==='all'?'':'none';
+  document.getElementById('addSection').style.display=tab==='add'?'':'none';
+  document.getElementById('duelSection').style.display=tab==='duel'?'':'none';
+  document.getElementById('marketSection').style.display=tab==='market'?'':'none';
+  document.getElementById('randomizerSection').style.display=tab==='rand'?'':'none';
+  document.getElementById('logSection').style.display=tab==='log'?'':'none';
+  document.getElementById('archiveSection').style.display=tab==='archive'?'':'none';
+  if(isList){renderList();renderPodium();}
+  if(tab==='log')renderLog();
+  if(tab==='archive')renderArchive();
+  if(tab==='market')renderMarket();
+  if(tab==='duel')renderDuelList();
+}
+function requirePin(target){
+  if(isAdmin){execAdminAction(target);return;}
+  pendingTab=target;
+  document.getElementById('pinOverlay').classList.remove('hidden');
+  pinBuf='';updatePinDots();
+}
+function execAdminAction(target){
+  if(target==='do_season'){doNewSeason();return;}
+  if(target==='startDuel'){openDuelModal();return;}
+  showTab(target);
+}
+
+// ====== PIN ======
+function pinPress(d){
+  if(pinBuf.length>=4)return;
+  pinBuf+=d;updatePinDots();
+  if(pinBuf.length===4){
+    if(pinBuf===PIN_CODE){
+      document.getElementById('pinOverlay').classList.add('hidden');
+      isAdmin=true;execAdminAction(pendingTab);
+    } else {
+      document.getElementById('pinError').textContent='❌ Noto\'g\'ri PIN!';
+      pinBuf='';updatePinDots();
+      setTimeout(()=>{document.getElementById('pinError').textContent='';},1500);
+    }
+  }
+}
+function pinClear(){pinBuf=pinBuf.slice(0,-1);updatePinDots();}
+function pinCancel(){document.getElementById('pinOverlay').classList.add('hidden');pinBuf='';updatePinDots();}
+function updatePinDots(){for(let i=0;i<4;i++)document.getElementById('pd'+i).classList.toggle('filled',i<pinBuf.length);}
+
+// ====== PROFILE ======
+function openProfile(cls,name){
+  currentProfKey=cls+'|'+name;
+  const sc=getScore(cls,name);const isTop=getAllStudents().findIndex(s=>s.cls===cls&&s.name===name)<3;
+  const av=getAv(currentProfKey);
+  document.getElementById('pName').textContent=name;
+  document.getElementById('pCls').textContent=CLASS_LABELS[cls];
+  document.getElementById('pScore').textContent=sc+' ball';
+  const pav=document.getElementById('pAv');
+  pav.textContent=av;pav.className='profile-av'+(isTop?' gold-ring':'');
+
+  const ag=document.getElementById('avatarGrid');ag.innerHTML='';
+  AVATARS.forEach(a=>{
+    const d=document.createElement('div');d.className='av-opt'+(a===av?' selected':'');
+    d.textContent=a;
+    d.onclick=()=>{avatars[currentProfKey]=a;svAv();ag.querySelectorAll('.av-opt').forEach(x=>x.classList.remove('selected'));d.classList.add('selected');pav.textContent=a;renderList();};
+    ag.appendChild(d);
+  });
+
+  const bg=document.getElementById('badgesGrid');bg.innerHTML='';
+  const myB=badges[currentProfKey]||[];
+  BADGES_DEF.forEach(bd=>{
+    const has=myB.includes(bd.id);
+    const d=document.createElement('div');
+    d.className='badge-item'+(has?'':' badge-locked');
+    d.innerHTML=`<span style="font-size:18px">${bd.icon}</span><div><div style="font-size:11px;font-weight:800">${bd.name}</div><div style="font-size:10px;opacity:0.55">${bd.desc}</div></div>`;
+    if(isAdmin&&!has){d.style.cursor='pointer';d.title='Berish uchun bosing';d.onclick=()=>{grantBadge(cls,name,bd.id);openProfile(cls,name);};}
+    bg.appendChild(d);
+  });
+
+  // Chart
+  const hist=scoreHistory[currentProfKey]||{};
+  const wks=Object.keys(hist).slice(-8);
+  const vals=wks.map(w=>hist[w]||0);
+  if(profChartInst){profChartInst.destroy();profChartInst=null;}
+  const ctx=document.getElementById('pChart').getContext('2d');
+  profChartInst=new Chart(ctx,{type:'line',data:{labels:wks.map((_,i)=>`H${i+1}`),datasets:[{label:'Ball',data:vals,borderColor:'#a78bfa',backgroundColor:'rgba(167,139,250,0.13)',tension:0.4,fill:true,pointBackgroundColor:'#60d3f8',pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(240,234,255,0.45)',font:{size:10}}},y:{ticks:{color:'rgba(240,234,255,0.45)',font:{size:10}},beginAtZero:true}}}});
+
+  document.getElementById('profileModal')._cls=cls;
+  document.getElementById('profileModal')._name=name;
+  document.getElementById('profileModal').classList.add('open');
+}
+function showQRModal(){
+  const m=document.getElementById('profileModal');
+  const cls=m._cls,name=m._name;
+  document.getElementById('qrName').textContent=`${name} — ${CLASS_LABELS[cls]} — ${getScore(cls,name)} ball`;
+  const cv=document.getElementById('qrCanvas');const ctx=cv.getContext('2d');
+  cv.width=150;cv.height=150;
+  ctx.fillStyle='white';ctx.fillRect(0,0,150,150);
+  ctx.fillStyle='#1e1a3a';
+  const data=name+cls;
+  for(let r=0;r<18;r++)for(let c=0;c<18;c++){const ch=data.charCodeAt((r*18+c)%data.length);if((ch^r^c)%2===0)ctx.fillRect(4+c*8,4+r*8,7,7);}
+  [[0,0],[11,0],[0,11]].forEach(([r,c])=>{ctx.fillStyle='#1e1a3a';ctx.fillRect(4+c*8,4+r*8,38,38);ctx.fillStyle='white';ctx.fillRect(8+c*8,8+r*8,30,30);ctx.fillStyle='#1e1a3a';ctx.fillRect(14+c*8,14+r*8,18,18);});
+  closeModal('profileModal');
+  document.getElementById('qrModal').classList.add('open');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+// ====== LOG ======
+function renderLog(){
+  const tb=document.getElementById('logBody');tb.innerHTML='';
+  if(!scoreLog.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;opacity:0.35;padding:18px">Hali log yo\'q</td></tr>';return;}
+  scoreLog.slice(0,150).forEach(e=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="opacity:0.5;font-size:11px;white-space:nowrap">${e.time}</td><td><b>${e.name}</b></td><td style="color:${CLASS_COLORS[e.cls]||'#a78bfa'}">${CLASS_LABELS[e.cls]||e.cls}</td><td class="${e.delta>0?'log-plus':'log-minus'}">${e.delta>0?'+':''}${e.delta}</td><td>${e.rsn||'—'}</td><td style="opacity:0.55">${e.note||'—'}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+// ====== ARCHIVE ======
+function renderArchive(){
+  const el=document.getElementById('archiveList');el.innerHTML='';
+  if(!archives.length){el.innerHTML='<p style="opacity:0.4;font-size:13px;margin-bottom:16px">Hali arxiv yo\'q</p>';return;}
+  archives.forEach(arc=>{
+    const d=document.createElement('div');d.className='archive-q';
+    const top3=Object.entries(arc.scores).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    d.innerHTML=`<h3>📅 ${arc.label}</h3><p style="font-size:12px;opacity:0.5;margin-bottom:9px">${arc.date}</p>`+top3.map(([k,v],i)=>`<div style="font-size:13px;font-weight:700;margin:3px 0">${['🥇','🥈','🥉'][i]} ${k.split('|')[1]} — ${v} ball</div>`).join('');
+    el.appendChild(d);
+  });
+}
+function doNewSeason(){
+  const label=`${new Date().getFullYear()} ${archives.length+1}-chorak`;
+  const s={};for(const c in STUDENTS)STUDENTS[c].forEach(n=>{s[c+'|'+n]=getScore(c,n);});
+  archives.push({label,date:new Date().toLocaleDateString('uz-UZ'),scores:s});svArc();
+  for(const c in STUDENTS)STUDENTS[c].forEach(n=>{scores[c+'|'+n]=0;});sv();
+  renderList();renderPodium();updateStats();renderNeonBattle();updateWeekChamp();
+  showToast(`✅ ${label} arxivga saqlandi. Yangi chorak!`);showTab('archive');
+}
+
+// ====== DUEL ======
+function updDuel(n){
+  const cls=document.getElementById(`duel${n}Class`).value;
+  const sel=document.getElementById(`duel${n}Student`);
+  sel.innerHTML='';
+  if(!cls){sel.innerHTML='<option>O\'quvchi</option>';return;}
+  STUDENTS[cls].forEach(nm=>{const o=document.createElement('option');o.value=nm;o.textContent=nm;sel.appendChild(o);});
+}
+function openDuelModal(){
+  const cls1=document.getElementById('duel1Class').value,n1=document.getElementById('duel1Student').value;
+  const cls2=document.getElementById('duel2Class').value,n2=document.getElementById('duel2Student').value;
+  const subj=document.getElementById('duelSubj').value;
+  if(!cls1||!cls2||n1==='O\'quvchi'||n2==='O\'quvchi'){showToast('⚠️ Ikkala o\'quvchini tanlang!');return;}
+  if(cls1===cls2&&n1===n2){showToast('⚠️ Ikki xil o\'quvchi tanlang!');return;}
+  currentDuelData={cls1,n1,cls2,n2,subj,time:new Date().toLocaleString('uz-UZ')};
+  document.getElementById('duelTitle').textContent=`${n1} vs ${n2}`;
+  document.getElementById('duelText').textContent=`Fan: ${subj}`;
+  const sw=document.getElementById('duelWinner');sw.innerHTML='';
+  [{cls:cls1,n:n1},{cls:cls2,n:n2}].forEach(({n})=>{const o=document.createElement('option');o.value=n;o.textContent=n;sw.appendChild(o);});
+  document.getElementById('duelModal').classList.add('open');
+}
+function confirmDuel(){
+  if(!currentDuelData)return;
+  const {cls1,n1,cls2,n2,subj,time}=currentDuelData;
+  const winner=document.getElementById('duelWinner').value;
+  const bonus=parseInt(document.getElementById('duelBonus').value)||10;
+  const wCls=winner===n1?cls1:cls2;
+  scores[wCls+'|'+winner]=getScore(wCls,winner)+bonus;sv();
+  addLog(wCls,winner,bonus,`Duel g'alibi (${subj})`,`Raqib: ${winner===n1?n2:n1}`);
+  duels.unshift({time,p1:`${n1} (${CLASS_LABELS[cls1]})`,p2:`${n2} (${CLASS_LABELS[cls2]})`,subj,winner,bonus});svDuel();
+  closeModal('duelModal');renderDuelList();renderList();updateStats();renderNeonBattle();
+  showToast(`🏆 G'olib: ${winner} (+${bonus} ball)`);currentDuelData=null;
+}
+function renderDuelList(){
+  const el=document.getElementById('duelList');el.innerHTML='';
+  if(!duels.length){el.innerHTML='<div style="text-align:center;opacity:0.35;padding:18px;font-size:13px">Hali duel o\'tkazilmagan</div>';return;}
+  duels.slice(0,20).forEach(d=>{
+    const div=document.createElement('div');div.className='duel-item';
+    div.innerHTML=`<div style="flex:1"><div style="font-weight:700;font-size:13px">⚔️ ${d.p1} vs ${d.p2}</div><div style="font-size:11px;opacity:0.5">${d.subj} • ${d.time}</div></div><div style="text-align:right"><div style="color:var(--gold);font-weight:700;font-size:13px">🏆 ${d.winner}</div><div style="font-size:11px;color:var(--green)">+${d.bonus} ball</div></div>`;
+    el.appendChild(div);
+  });
+}
+
+// ====== MARKET ======
+function renderMarket(){
+  const el=document.getElementById('marketGrid');el.innerHTML='';
+  MARKET_ITEMS.forEach(item=>{
+    const d=document.createElement('div');d.className='market-item';
+    d.innerHTML=`<div class="market-icon">${item.icon}</div><div class="market-title">${item.title}</div><div class="market-desc">${item.desc}</div><div class="market-cost">⭐ ${item.cost} ball</div><button class="market-buy-btn" onclick="showToast('🎁 O\'quvchini tanlang va ball ayiring!')">Sotib olish</button>`;
+    el.appendChild(d);
+  });
+}
+
+// ====== RANDOMIZER ======
+let spinT=null;
+function spinRandom(){
+  const cls=document.getElementById('randClass').value;
+  const pool=[];
+  if(cls==='all')for(const c in STUDENTS)STUDENTS[c].forEach(n=>pool.push({cls:c,name:n}));
+  else STUDENTS[cls].forEach(n=>pool.push({cls,name:n}));
+  if(!pool.length)return;
+  const res=document.getElementById('randResult');
+  res.style.display='block';res.className='';
+  res.innerHTML='<div style="font-size:24px;font-weight:800;color:var(--accent2);padding:14px">🎲 ...</div>';
+  clearInterval(spinT);let cnt=0;
+  spinT=setInterval(()=>{
+    const r=pool[Math.floor(Math.random()*pool.length)];
+    res.innerHTML=`<div style="font-size:20px;font-weight:800;color:var(--accent);padding:10px">${r.name}</div>`;
+    cnt++;
+    if(cnt>22){clearInterval(spinT);
+      const ch=pool[Math.floor(Math.random()*pool.length)];
+      res.className='rand-result';
+      res.innerHTML=`<div class="rand-big">${getAv(ch.cls+'|'+ch.name)}</div><div class="rand-name">${ch.name}</div><div style="font-size:13px;opacity:0.6;margin-top:5px">${CLASS_LABELS[ch.cls]}</div><div style="font-size:14px;margin-top:7px;color:var(--gold)">⭐ ${getScore(ch.cls,ch.name)} ball</div>`;
+    }
+  },75);
+}
+
+// ====== AI MENTOR ======
+function toggleMentor(){
+  const b=document.getElementById('aiBubble');
+  if(b.classList.contains('show')){b.classList.remove('show');return;}
+  const all=getAllStudents();
+  const tips=[
+    `🔝 1-o'rinda: ${all[0]?.name||'—'} (${all[0]?.score||0} ball). Ularni ortida qoldirish uchun faol bo'ling!`,
+    `📈 ${all[Math.floor(all.length/2)]?.name||'—'} hozir o'rtada. Bir hafta aktiv bo'lsa, Top-10 mumkin!`,
+    `💡 Olimpiada, sport va sinf ishlarida ishtirok eting — ko'p ball yig'ing!`,
+    `🏆 Eng yaxshi sinf: ${document.getElementById('topClass').textContent}. Siz ham yordam bering!`,
+    `⭐ 100 ball to'plab "Yuz Ball" nishonini oling!`,
+    `🔥 Hafta faoli bo'lish uchun bu hafta ko'p ball yig'ing!`,
+  ];
+  document.getElementById('aiText').textContent=tips[Math.floor(Math.random()*tips.length)];
+  b.classList.add('show');setTimeout(()=>b.classList.remove('show'),7000);
+}
+
+// ====== EXPORT ======
+function exportCSV(){
+  let csv='#,O\'quvchi,Sinf,Ball\n';
+  getAllStudents().forEach((s,i)=>csv+=`${i+1},"${s.name}","${CLASS_LABELS[s.cls]}",${s.score}\n`);
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download='maktab_reyting.csv';a.click();showToast('📥 CSV yuklab olindi!');
+}
+function exportPDF(){
+  const w=window.open('','_blank');
+  const rows=getAllStudents().map((s,i)=>`<tr><td>${i+1}</td><td>${s.name}</td><td>${CLASS_LABELS[s.cls]}</td><td><b>${s.score}</b></td></tr>`).join('');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Reyting</title><style>body{font-family:Arial;padding:20px}h1{color:#7c3aed}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}th{background:#7c3aed;color:white}tr:nth-child(even){background:#f5f0ff}</style></head><body><h1>G'ijduvon 69-maktab Reyting — ${new Date().toLocaleDateString('uz-UZ')}</h1><table><tr><th>#</th><th>O'quvchi</th><th>Sinf</th><th>Ball</th></tr>${rows}</table></body></html>`);
+  w.document.close();w.print();
+}
+
+// ====== THEME ======
+function toggleTheme(){
+  document.body.classList.toggle('light-mode');
+  const light=document.body.classList.contains('light-mode');
+  document.getElementById('themeBtn').textContent=light?'🌙':'☀️';
+  localStorage.setItem('ms_theme',light?'light':'dark');
+}
+
+// ====== TOAST ======
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ====== INIT ======
+window.addEventListener('load',()=>{
+  load();
+  if(document.body.classList.contains('light-mode'))document.getElementById('themeBtn').textContent='🌙';
+  else document.getElementById('themeBtn').textContent='☀️';
+
+  setTimeout(()=>{
+    const intro=document.getElementById('introScreen');
+    intro.style.transition='opacity 0.9s ease';intro.style.opacity='0';
+    setTimeout(()=>intro.style.display='none',900);
+  },2800);
+
+  renderPodium();renderList();updateStats();renderNeonBattle();updateWeekChamp();
+});
+</script>
+</body>
+</html>
